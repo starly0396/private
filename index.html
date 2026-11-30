@@ -415,7 +415,7 @@
     </style>
   </head>
 
-  <body onload="setup()">
+  <body onload="()">
     <img src="thunk.gif" alt="안알랴줌" id="thunk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
     
     <div class="cursor">
@@ -827,7 +827,7 @@
         document.body.style.filter = "invert(0)";
         page_event_maxcount = [0,3,2,7,0,0,0];
         hitbox_area=[0,0,0,0];
-        page_update(5);
+        page_update(0);
       }
       
       function event_next(dir) {
