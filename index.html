@@ -483,12 +483,10 @@
       <!-- 벡터 -->
       <div class="event0 evt_show clk_evt" style="font-size:3em">벡터</div>
       <div class="event1 evt_hide clk_evt" style="font-size:3em">vec=(x,y,z)</div>
-      <img src="vec.png" alt="플라잉" class="event2 evt_hide clk_evt">
+      <img src="vec.png" alt="방구뿡" class="event2 evt_hide clk_evt"n style="height:100%">
       <!-- 내적 -->
       <div class="event3 evt_hide clk_evt" style="font-size:3em">내적</div>
-      <img src="scal_pp.png" alt="푸핑" class="event4 evt_hide clk_evt">
-      <img src="scal_pd.png" alt="김치찌개" class="event5 evt_hide clk_evt">
-      <img src="scal_dd.png" alt="🍲💩" class="event6 evt_hide clk_evt">
+      <img src="dp.png" alt="방구뽕" class="event4 evt_hide clk_evt">
       <!-- SAT -->
       <div class="event7 evt_hide clk_evt" style="font-size:3em">SAT</div>
     </div>
@@ -826,7 +824,7 @@
         document.body.style.filter = "invert(0)";
         page_event_maxcount = [0,3,2,7,0,0,0];
         hitbox_area=[0,0,0,0];
-        page_update(0);
+        page_update(5);
       }
       
       function event_next(dir) {
@@ -906,6 +904,8 @@
         if (command[0]=="set") {
           if (command.length>=2) {
             switch(command[1]) {
+              case "think"
+                
               case "pepe":
                 if (!command[2] || command[2]=="on") {
                   pepe_use = true;
