@@ -416,7 +416,7 @@
   </head>
 
   <body onload="setup()">
-    <img src="thunk.gif" alt="안알랴줌" id="thunk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
+    <img src="thonk.gif" alt="안알랴줌" id="thonk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
     
     <div class="cursor">
       <div id="csr_shp"class="cursor_shape_0"></div>
@@ -499,8 +499,12 @@
   background:
     linear-gradient(transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
     linear-gradient(90deg, transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));"></div>
-      <div id="A" class="A obj" style="background-color:rgba(255,0,0,.5);"></div>
-      <div id="B" class="B obj" style="background-color:rgba(0,0,255,.5);"></div>
+      <div id="A" class="A obj" style="background-color:rgba(255,0,0,.5);">
+        <img src="yipee.gif" alt="" class="y codingapple_mind" style="height:100%;">
+      </div>
+      <div id="B" class="B obj" style="background-color:rgba(0,0,255,.5);">
+        <img src="dorothy.gif" alt="" class="d codingapple_mind" style="height:100%;">
+      </div>
       <!-- L, Aarea, Barea, ABL 은 svg 안의 g 로 그려짐 (id 유지) -->
       <svg id="s4svg" xmlns="http://www.w3.org/2000/svg">
         <g id="L"></g>
@@ -536,16 +540,38 @@
           https://youtu.be/Yx9g_OFrmxY?si=TLG2V-vyoYHia8fV<br><br>
         <br>
         <div style="font-size:2em">image from</div><br>
+        <div class="shadow" style="font-size:2em">aria:</div><br>
+          not yet<br><br>
+        
+        <div class="shadow" style="font-size:2em">pepe:</div><br>
+          not yet<br><br>
+        
         <div class="shadow" style="font-size:2em">kirby:</div><br>
           https://tenor.com/ko/view/kirby-falling-fall-falling-off-cliff-kirby-falls-into-the-abyss-gif-21973564<br><br>
+        
         <div class="shadow" style="font-size:2em">sans(dance):</div><br>
           https://tenor.com/ko/view/sans-undertale-dance-transparent-sans-pain-gif-20410054<br><br>
+        
         <div class="shadow" style="font-size:2em">sans(dead):</div><br>
           https://tenor.com/ko/view/underpants-sans-dead-gif-18375935<br>
+        
+        <div class="shadow" style="font-size:2em">thonk:</div><br>
+          https://tenor.com/ko/view/think-emoji-thonk-meme-gif-11987870<br><br>
+
+        <div class="shadow" style="font-size:2em">dorothy:</div><br>
+          not yet<br>
+        
+        <div class="shadow" style="font-size:2em">yipee:</div><br>
+          https://kr.pinterest.com/pin/yippee--924434260987541133/<br>
+
+        <div class="shadow" style="font-size:2em">dororong:</div><br>
+          https://tenor.com/ko/view/doro-gif-2405309978105686665<br>
+        
         <div class="shadow" style="font-size:2em">amongus:</div><br>
           https://tenor.com/ko/view/among-us-red-sus-among-us-thicc-gif-23706431<br>
+        
         <div class="shadow" style="font-size:2em">happycat:</div><br>
-          https://tenor.com/ko/view/thankucat-gif-1748089272448459337
+          https://tenor.com/ko/view/thankucat-gif-1748089272448459337<br>
       </div>
       <div id="thank" style="position:fixed;display:none;transform:translate(-50%,-50%);top:50%;left:50%;width:100%;align-items:center;justify-content:center;">
         <img src="happycat.gif" alt="뿡" style="width:20%" class="no_inv">
@@ -575,7 +601,7 @@
       var ref = { name:'A', k:0 };         // L 의 기준 객체, 기준 모서리벡터 번호(0/1)
       
       //ELEMENT SETING
-      var thunk = document.getElementById("thunk");
+      var thonk = document.getElementById("thonk");
       var csr0 = document.querySelector(".cursor");
       var csr1 = document.getElementById("csr_shp");
 
@@ -909,10 +935,10 @@
             switch(command[1]) {
               case "think":
                 if (command[2]) {
-                  thunk.style.display = "none";
+                  thonk.style.display = "none";
                 }
                 else {
-                  thunk.style.display = "block";
+                  thonk.style.display = "block";
                 }
                 term.value = "";
                 break;
@@ -1061,6 +1087,9 @@
       }
 
       //=========== SCENE4 ===========
+      var colided = 0;
+      var checked = [];
+      
       var s4 = { W:0, H:0, drag:null, on:false };
       const s4_svg  = document.getElementById('s4svg');
       const s4_calc = document.getElementById('s4calc');
@@ -1189,6 +1218,33 @@
         p.push(`(b&lt;=a &amp;&amp; a&lt;=B) ${mk(c3)}`);
         p.push(`(b&lt;=A &amp;&amp; A&lt;=B) ${mk(c4)}`);
         p.push(sp(GR,(c1||c2||c3||c4) ? `→ L 에서 겹침` : `→ L에서 닿지 않음 d = ${f1(dist)}`));
+        if (c1 || c2 || c3 || c4) {
+          const nx = f2(n[0]);
+          const ny = f2(n[1]);
+          const alreadyChecked = checked.includes(`${nx} ${ny}`);
+        
+          if (!alreadyChecked) {
+            checked.push(`${nx} ${ny}`);
+            colided++;
+            if (colided === 4) {
+              document.querySelectorAll(".codingapple_mind").forEach((el)=>{
+                el.src ="doro.gif";
+              });
+            }
+          }
+        }
+        else {
+          document.querySelectorAll(".codingapple_mind").forEach((el)=>{
+            if (el.classList.contains("y")) {
+              el.src = "yippe.png";
+            }
+            else {
+              el.src = "dororong.png";
+            }
+          });
+          colided = 0;
+          checked = [];
+        }
         s4_calc.innerHTML = p.join('\n');
       }
 
