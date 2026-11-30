@@ -415,7 +415,7 @@
     </style>
   </head>
 
-  <body onload="()">
+  <body onload="setup()">
     <img src="thunk.gif" alt="안알랴줌" id="thunk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
     
     <div class="cursor">
@@ -485,12 +485,12 @@
       <!-- 벡터 -->
       <div class="event0 evt_show clk_evt" style="font-size:3em">벡터</div>
       <div class="event1 evt_hide clk_evt" style="font-size:3em">vec=(x,y,z)</div>
-      <img src="vec.png" alt="방구뿡" class="event2 evt_hide clk_evt"n style="height:100%">
+      <img src="vec.png" alt="방구뿡" class="event2 evt_hide clk_evt" style="height:100%">
       <!-- 내적 -->
       <div class="event3 evt_hide clk_evt" style="font-size:3em">내적</div>
-      <img src="dp.png" alt="방구뽕" class="event4 evt_hide clk_evt">
+      <img src="dp.png" alt="방구뽕" class="event4 evt_hide clk_evt" style="height:100%">
       <!-- SAT -->
-      <div class="event7 evt_hide clk_evt" style="font-size:3em">SAT</div>
+      <div class="event5 evt_hide clk_evt" style="font-size:3em">SAT</div>
     </div>
     
     <div id="scene4" class="scene">
@@ -513,7 +513,7 @@
     </div>
     
     <div id="scene5" class="scene">
-      <img src="costly but similar.png" alt="">
+      <img src="fin.png" alt="뚜따따이" class="clk_evt" style="position:fixed;transform:translate(-50%,-50%);top:50%;left:50%;height:100%;">
       <!-- 결론 
       기초적인 고등수학이다
       -->
@@ -825,9 +825,9 @@
       //FUNCTION
       function setup() {
         document.body.style.filter = "invert(0)";
-        page_event_maxcount = [0,3,2,7,0,0,0];
+        page_event_maxcount = [0,3,2,5,0,0,0];
         hitbox_area=[0,0,0,0];
-        page_update(0);
+        page_update(5);
       }
       
       function event_next(dir) {
