@@ -1,0 +1,1233 @@
+<!--   HELP!! }- `(O]o )`,,        </)==- -    <(`O' -),, -{ POOOOOP!!!    -->
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <title>취수 발표 ppt</title>
+    <meta charset="UTF-8">
+    <style>
+      html,body {
+        overflow: hidden;
+        touch-action: none;
+        z-index: -1;
+        cursor: none !important;
+        background-color: rgb(0,0,0);
+        height: 100%;
+        font-size: 16px;
+        user-select: none;
+      }
+      img {
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+      
+      .scene {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        
+        width: 90%;
+        height: 90%;
+        
+        background-color: black;
+        color: white;
+        font-weight: bold;
+        border: solid 3px white;
+        display: none;
+        overflow: hidden;
+      }
+      .shadow {
+        font-size: .5em;
+        color: rgba(255,255,255,.5);
+      }
+      div.term {
+        width: 300px;
+        height: 300px;
+        border: solid 3px white;
+        border-radius: 10%;
+        background:
+        linear-gradient(
+          90deg,
+          transparent 0,
+          #000 0 10%,
+          transparent 10%
+        ),
+        linear-gradient(
+          90deg,
+          transparent 90%,
+          #000 90% 100%,
+          transparent 100%
+        ),
+        linear-gradient(
+          transparent 0,
+          #000 0 10%,
+          transparent 10%
+        ),
+        linear-gradient(
+          transparent 90%,
+          #000 90% 100%,
+          transparent 100%
+        ),
+        linear-gradient(
+          transparent 80%,
+          #fff 80% 90%,
+          transparent 90%
+        ),
+        linear-gradient(
+          45deg,
+          transparent 40%,
+          #000 40% 100%,
+          transparent 100%
+        ),
+        linear-gradient(
+          135deg,
+          transparent 40%,
+          #000 40% 100%,
+          transparent 100%
+        ),
+        linear-gradient(
+          45deg,
+          transparent 35%,
+          #fff 35% 40%,
+          transparent 40%
+        ),
+        linear-gradient(
+          135deg,
+          transparent 35%,
+          #fff 35% 40%,
+          transparent 40%
+        );
+      }
+      input.term {
+        color:white;
+        width: 100%;
+        z-index: 9996;
+        background: black;
+        border: none;
+        border-bottom: solid 3px white;
+      }
+      .btn {
+        width: 30px;
+        height: 30px;
+        z-index: 9996;
+        background-color:black;
+        background:
+          linear-gradient(
+            135deg,
+            #000 0 50%,
+            transparent 50%
+          ) -10px 0 / 100% 100% no-repeat,
+          linear-gradient(
+            90deg,
+            transparent 70%,
+            #fff 70%
+          ),
+          linear-gradient(
+            90deg,
+            #fff 0 30%,
+            transparent 30% 100%
+          ),
+          linear-gradient(
+            transparent 70%,
+            #fff 70%
+          );
+        background-color:black;
+      }
+      .cursor {
+        position: fixed;
+        top: 396%;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+      }
+      .cursor_shape_0 {
+        position: absolute;
+        transform: translate(-50%,-50%);
+        width: 35px;
+        height: 35px;
+        z-index: 9998;
+
+        background:
+          radial-gradient(
+            50% 65% at center,
+            transparent 40%,
+            #fff 41%,
+            #fff 69%,
+            transparent 70%
+          ),
+          radial-gradient(
+            55% 70% at center,
+            transparent 32%,
+            #000 33%,
+            #000 69%,
+            transparent 70%
+          );
+      }
+      .cursor_shape_1 {
+        position: absolute;
+        transform: translate(-50%,-50%);
+        width: 35px;
+        height: 35px;
+        z-index: 9998;
+
+        background:
+          linear-gradient(
+            90deg,
+            transparent 0 42%,
+            #fff 42% 60%,
+            transparent 60% 100%
+          ),
+          linear-gradient(
+            120deg,
+            transparent 0 20%,
+            #fff 20% 30%,
+            transparent 30% 100%
+          ) 50% 50% / 50% 150% no-repeat,
+          linear-gradient(
+            90deg,
+            transparent 0 38%,
+            #000 38% 62%,
+            transparent 62% 100%
+          ),
+          linear-gradient(
+            120deg,
+            transparent 0 18%,
+            #000 18% 32%,
+            transparent 32% 100%
+          ) 48% 48% / 50% 150% no-repeat;
+      }
+      .cursor_shape_knife {
+        position: absolute;
+        transform: translate(-50%,-50%);
+        width: 50px;
+        height: 50px;
+        z-index: 9998;
+
+        background:
+        linear-gradient(
+          45deg,
+          transparent 0 50%,
+          #fff 50% 80% ,
+          transparent 80% 100%
+        ) 60% 60% / 95% 95% no-repeat,
+        linear-gradient(
+          45deg,
+          transparent 0 48%,
+          #000 48% 81% ,
+          transparent 81% 100%
+        );
+      }
+      .cursor_shape_makehitbox {
+        position: fixed;
+        transform: translate(-50%,-50%);
+        width: 50px;
+        height: 50px;
+        z-index: 9998;
+
+        background:
+        linear-gradient(
+          45deg,
+          transparent 0 75%,
+          #fff 75% 100%
+        ),
+        linear-gradient(
+          45deg,
+          #fff 0 25%,
+          transparent 25% 100%
+        ),
+        linear-gradient(
+          45deg,
+          transparent 0 40%,
+          #fff 40% 60%,
+          transparent 60% 100%
+        ),
+        linear-gradient(
+          135deg,
+          transparent 0 75%,
+          #fff 75% 100%
+        ),
+        linear-gradient(
+          135deg,
+          #fff 0 25%,
+          transparent 25% 100%
+        ),
+        linear-gradient(
+          135deg,
+          transparent 0 40%,
+          #fff 40% 60%,
+          transparent 60% 100%
+        );
+      }
+      .evt_hide {
+        display: none;
+      }
+      .evt_show {
+        display: block;
+        position: fixed;
+        transform: translate(-50%,-50%);
+        left: 50%;
+        top: 50%;
+
+        animation: up .5s;
+      }
+      .pepe {
+        position: fixed;
+        transform: translate(-50%,-50%);
+        top: 25%;
+        left: 20%;
+        display: none;
+        animation: spin .5s linear infinite;
+      }
+      .undertale-miss {
+        font-size: 2px;
+        
+        width: 63em;
+        height: 17em;
+        background-repeat: no-repeat;
+        
+        background-image: 
+          /* --- [M] 회색 글씨 --- */
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          /* --- [I] 회색 글씨 --- */
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          /* --- [S] 첫 번째 회색 글씨 --- */
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          /* --- [S] 두 번째 회색 글씨 --- */
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          linear-gradient(#c0c0c0, #c0c0c0),
+          /* --- 검은색 외곽선 배경 --- */
+          linear-gradient(#000, #000),
+          linear-gradient(#000, #000),
+          linear-gradient(#000, #000),
+          linear-gradient(#000, #000);
+    
+        background-position:
+          /* [M] */
+          2em 2em, 5em 4em, 8em 6em, 11em 4em, 14em 2em,
+          /* [I] */
+          21em 2em, 23em 5em, 21em 12em,
+          /* [S] 1 */
+          32em 2em, 30em 4em, 32em 7em, 40em 10em, 30em 12em,
+          /* [S] 2 */
+          48em 2em, 46em 4em, 48em 7em, 56em 10em, 46em 12em,
+          /* 검은 외곽선 */
+          0 0, 19em 0, 28em 0, 44em 0;
+    
+        background-size:
+          /* [M] */
+          3em 13em, 3em 3em, 3em 3em, 3em 3em, 3em 13em,
+          /* [I] */
+          7em 3em, 3em 7em, 7em 3em,
+          /* [S] 1 */
+          12em 3em, 3em 3em, 10em 3em, 3em 3em, 12em 3em,
+          /* [S] 2 */
+          12em 3em, 3em 3em, 10em 3em, 3em 3em, 12em 3em,
+          /* 검은 외곽선 */
+          19em 17em, 11em 17em, 18em 17em, 18em 17em;
+
+        /* 개편하네 ㅋㅋ */
+      }
+      .obj {
+        position:fixed;
+        transform:translate(-50%,-50%);
+
+        border: solid 4px white;
+        background:
+        linear-gradient(
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 0 0 / 50% 100% no-repeat,
+        linear-gradient(
+          90deg,
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 0 100% / 100% 50% no-repeat,
+        linear-gradient(
+          135deg,
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 0 10% / 5% 95% no-repeat,
+        linear-gradient(
+          45deg,
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 10% 100% / 95% 5% no-repeat,
+        linear-gradient(
+          45deg,
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 0 100% / 5% 95% no-repeat,
+        linear-gradient(
+          135deg,
+          transparent calc(50% - 2px),
+          #fff calc(50% - 2px) calc(50% + 2px),
+          transparent calc(50% + 2px)
+        ) 100% 100% / 95% 5% no-repeat;
+      }
+      .credit {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 80%;
+        text-align: center;
+        padding: 90vh 0;
+        animation: CREDIT 30s linear forwards;
+      }
+
+      /* scene4 : 벡터/투영선 오버레이(svg) + 계산식 패널 */
+      #s4svg {position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;}
+      #s4calc {position:absolute;right:10px;top:8px;font:bold 12px/1.45 monospace;white-space:pre;text-align:left;background:rgba(0,0,0,.78);border:1px solid #555;padding:6px 10px;pointer-events:none;}
+
+      @keyframes up {
+        0% {top:55%;left:50%;opacity:0;}
+        100% {top:50%;left:50%;opacity:100%;}
+      }
+      @keyframes spin {
+        0% {
+          transform: translate(-50%,-50%) rotate(0);
+        }
+        100% {
+          transform: translate(-50%,-50%) rotate(360deg);
+        }
+      }
+      @keyframes CREDIT {
+        0%   {transform: translate(-50%, 0);}
+        100% {transform: translate(-50%, -100%);}
+      }
+    </style>
+  </head>
+
+  <body onload="setup()">
+    <div class="cursor">
+      <div id="csr_shp"class="cursor_shape_0"></div>
+    </div>
+      <div id="term" style="position:fixed;transform:translate(-50%,-50%);left:50%;top:94%;width:90%;height:30px;display:none;z-index:9997">
+        
+        <input id="input_term" type="text" class="term" placeholder=">">
+        <div id="term_btn" class="btn"></div>
+      </div>
+    
+    <div id="scene0" class="scene" style="flex-direction:column;align-items: left;justify-content: flex-end">
+      <div style="display:block;margin:0 0 10% 10%">
+        <div style="font-size:16px;font-weight:bold;color:white">1218전준범</div>
+        <div style="font-size:32px;font-weight:bold;color:white">취업실무수학 수행평가</div>
+        <div style="display:flex;align-items:flex-end;font-size:96px;font-weight:bold;color:white">개발자
+          <div class="shadow">응용프로그램<br>DEVELOPER</div>
+        </div>
+      </div>
+      <div id="scn0_term_button" class="term" style="position:absolute;transform:translate(-50%,-50%);left:75%;top:50%"></div>
+    </div>
+    
+    <div id="scene1" class="scene" style="flex-direction:column;align-items:center;justify-content:center">
+      <div style="display:flex;align-items:center;font-size:128px;font-weight:bold;color:white">물리엔진<div id="?" style="width:64px;">?</div></div><br>
+      <div style="font-size:16px;font-weight:bold;color:rgba(255,255,255,.5);">물리학자가 웃을 때 내는 소리는 피식(physics)</div>
+      <img src="aria.png" alt="깡깡이" class="event1 evt_hide no_inv">
+      <img src="pepe.png" alt="쨍그랑" class="event2 pepe no_inv" style="width:186px;height:113px">
+      <img src="kirby.gif" alt="커비" class="event3 evt_hide no_inv">
+    </div>
+    
+    <div id="scene2" class="scene">
+      <div id="scn2_hitbox" class="no_inv" style="position:fixed;background-color:rgba(256,200,200,.5);border:solid 3px rgb(256,128,128);display:none;"></div>
+      <div style="display:flex">
+        <div class="frame" style="position:fixed;transform:translate(-50%,-50%);top:50%;left:50%;height:50%;">
+  <img id="sans" src="sans.gif" alt="ㅇ바구뿡" class="no_inv" style="display:block;height:100%;">
+</div>
+        <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+          <defs>
+            <filter id="water-ripple" x="-25%" y="-20%" width="150%" height="140%">
+              <feTurbulence
+                type="turbulence"
+                baseFrequency="0.06 0.01"
+                numOctaves="2"
+                seed="5"
+                result="noise">
+                <animate
+                  attributeName="baseFrequency"
+                  dur="0.2s"
+                  values="0.12 0.015; 0.18 0.015; 0.09 0.015; 0.16 0.015; 0.12 0.015"
+                  repeatCount="indefinite" />
+              </feTurbulence>
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="4"
+                xChannelSelector="R"
+                yChannelSelector="B" />
+            </filter>
+          </defs>
+        </svg>
+        <div id="miss" class="undertale-miss event1 evt_hide"></div>
+        <div id="make_hitbox" class="cursor_shape_makehitbox" style="display:none;top:10%;left:10%"></div>
+      </div>
+    </div>
+    
+    <div id="scene3" class="scene">
+      <!-- 벡터 -->
+      <div class="event0 evt_show clk_evt" style="font-size:3em">벡터</div>
+      <div class="event1 evt_hide clk_evt" style="font-size:3em">vec=(x,y,z)</div>
+      <img src="vec.png" alt="플라잉" class="event2 evt_hide clk_evt">
+      <!-- 내적 -->
+      <div class="event3 evt_hide clk_evt" style="font-size:3em">내적</div>
+      <img src="scal_pp.png" alt="푸핑" class="event4 evt_hide clk_evt">
+      <img src="scal_pd.png" alt="김치찌개" class="event5 evt_hide clk_evt">
+      <img src="scal_dd.png" alt="🍲💩" class="event6 evt_hide clk_evt">
+      <!-- SAT -->
+      <div class="event7 evt_hide clk_evt" style="font-size:3em">SAT</div>
+    </div>
+    
+    <div id="scene4" class="scene">
+      <!-- active -->
+      <div id="localXY" style="position:fixed;transform:translate(-50%,-50%);top:50%;left:50%;width:100%;height:100%;
+  background:
+    linear-gradient(transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));"></div>
+      <div id="A" class="A obj" style="background-color:rgba(255,0,0,.5);"></div>
+      <div id="B" class="B obj" style="background-color:rgba(0,0,255,.5);"></div>
+      <!-- L, Aarea, Barea, ABL 은 svg 안의 g 로 그려짐 (id 유지) -->
+      <svg id="s4svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="L"></g>
+        <g id="Aarea" class="A"></g>
+        <g id="Barea" class="B"></g>
+        <g id="ABL"></g>
+        <g id="vecs"></g>
+      </svg>
+      <div id="s4calc"></div>
+    </div>
+    
+    <div id="scene5" class="scene">
+      <img src="costly but similar.png" alt="">
+      <!-- 결론 
+      기초적인 고등수학이다
+      -->
+    </div>
+    
+    <div id="scene6" class="scene">
+      <div class="credit">
+        <div style="font-size:2em">data from</div><br>
+        <div style="font-size:1.5em">OBB, SAT:</div><br>
+          https://tuna831.tistory.com/8<br><br>
+          https://kwaksh2319.tistory.com/46<br><br>
+          https://m.blog.naver.com/hblee4119/222539961436<br><br>
+          https://justicehui.github.io/other-algorithm/2018/06/23/OBB/<br><br>
+          https://sanghoon23.tistory.com/82#google_vignette<br><br>
+        <br>
+        <div style="font-size:1.5em">벡터, 내적:</div><br><br>
+          https://m.blog.naver.com/lagrange0115/222805019663<br><br>
+          https://dippingtodeepening.tistory.com/21<br><br>
+          https://m.blog.naver.com/ideugu/221401424036<br><br>
+          https://youtu.be/Yx9g_OFrmxY?si=TLG2V-vyoYHia8fV<br><br>
+        <br>
+        <div style="font-size:2em">image from</div><br>
+        <div class="shadow" style="font-size:2em">kirby:</div><br>
+          https://tenor.com/ko/view/kirby-falling-fall-falling-off-cliff-kirby-falls-into-the-abyss-gif-21973564<br><br>
+        <div class="shadow" style="font-size:2em">sans(dance):</div><br>
+          https://tenor.com/ko/view/sans-undertale-dance-transparent-sans-pain-gif-20410054<br><br>
+        <div class="shadow" style="font-size:2em">sans(dead):</div><br>
+          https://tenor.com/ko/view/underpants-sans-dead-gif-18375935<br>
+        <div class="shadow" style="font-size:2em">amongus:</div><br>
+          https://tenor.com/ko/view/among-us-red-sus-among-us-thicc-gif-23706431<br>
+        <div class="shadow" style="font-size:2em">happycat:</div><br>
+          https://tenor.com/ko/view/thankucat-gif-1748089272448459337
+      </div>
+      <div id="thank" style="position:fixed;display:none;transform:translate(-50%,-50%);top:50%;left:50%;width:100%;align-items:center;justify-content:center;">
+        <img src="happycat.gif" alt="뿡" style="width:20%" class="no_inv">
+        <img src="amongus.gif" alt="빵" style="width:30%" class="no_inv">
+        <img src="happycat.gif" alt="뿡" style="width:20%" class="no_inv">
+      </div>
+    </div>
+    <script>
+      //GLOBAL
+      var scene = 0;
+      var scn_max = 6;
+      var event_count = 0; //page>event
+      var page_event_maxcount = []; //0,1,2,3..
+      var term_log = false;
+      var pepe_use = true;
+      var touch_use = false;
+      var hitbox_make = false;
+      var hitbox_area = [0,0,0,0];
+
+      // scene4 : 저장하는 값은 "중심 좌표 + 회전각" 뿐. 꼭짓점/방향벡터/스칼라는 calc() 로 매번 계산
+      // 공통좌표 : px, 화면(scene) 중앙이 원점, y 는 위쪽이 +, 각도는 반시계(도)
+      const S = 150;                       // 정사각형 한 변(px) — A, B 합동
+      var obj = {
+        A: { pos:[-200, 80], ang:45 },
+        B: { pos:[ 200,-60], ang:0  }
+      };
+      var ref = { name:'A', k:0 };         // L 의 기준 객체, 기준 모서리벡터 번호(0/1)
+      
+      //ELEMENT SETING
+      var csr0 = document.querySelector(".cursor");
+      var csr1 = document.getElementById("csr_shp");
+
+      var term_space = document.getElementById("term");
+      var term = document.getElementById("input_term");
+      var term_btn = document.getElementById("term_btn");
+      
+      var scn0 = document.getElementById("scene0");
+      var scn1 = document.getElementById("scene1");
+      var scn2 = document.getElementById("scene2");
+      var scn3 = document.getElementById("scene3");
+      var scn4 = document.getElementById("scene4");
+      var scn5 = document.getElementById("scene5");
+      var scn6 = document.getElementById("scene6");
+      var scns = [scn0,scn1,scn2,scn3,scn4,scn5,scn6];
+      var scn0_term_btn = document.getElementById("scn0_term_button");
+
+      var scn1_wonder = document.getElementById("?");
+
+      var scn2_frame = document.querySelector(".frame");
+      var scn2_sans = document.getElementById("sans");
+      var scn2_miss = document.getElementById("miss");
+      var scn2_hitmake = document.getElementById("make_hitbox");
+      var scn2_hitbox = document.getElementById("scn2_hitbox");
+
+      var scn6_thank = document.getElementById("thank");
+
+      //EVENT SETING
+      scns.forEach((scn)=>{
+        scn.addEventListener('click',()=>{
+          if (touch_use) {
+            event_next(1);
+          }
+        })
+      });
+
+      document.querySelectorAll(".clk_evt").forEach((el)=>{
+        el.addEventListener('click',()=>{
+          if (!touch_use) {
+            el.classList.replace("evt_show","evt_hide");
+            event_next(1);
+          }
+        });
+
+        el.addEventListener('mouseenter',()=>{
+          if (!touch_use) {
+            cursor_change("1");
+          }
+        });
+
+        el.addEventListener('mouseleave',()=>{
+          if (!touch_use) {
+            cursor_change("0");
+          }
+        });
+      });
+      
+      document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('mousemove', function(event) {
+          csr0.style.left = event.clientX + 'px';
+          csr0.style.top = event.clientY + 'px';
+
+          if (hitbox_make) {
+            let rect = scn2_hitbox.parentElement.getBoundingClientRect();
+            
+            let left = Math.min(hitbox_area[0],event.clientX-rect.left);
+            let top = Math.min(hitbox_area[1],event.clientY-rect.top);
+            let width = Math.abs(hitbox_area[0]-event.clientX+rect.left);
+            let height = Math.abs(hitbox_area[1]-event.clientY+rect.top);
+            
+            scn2_hitbox.style.left = left + 'px';
+            scn2_hitbox.style.top = top + 'px';
+            scn2_hitbox.style.width = width + 'px';
+            scn2_hitbox.style.height = height + 'px';
+          }
+        });
+
+        document.addEventListener('mousedown', function(event) {
+          if (scene == 2) {
+            let rect = scn2_hitbox.parentElement.getBoundingClientRect();
+            if (hitbox_make && event.target.id !== 'make_hitbox') {
+              hitbox_area[0] =  (event.clientX-rect.left);
+              hitbox_area[1] =  (event.clientY-rect.top);
+  
+              scn2_hitbox.style.left = hitbox_area[0] + 'px';
+              scn2_hitbox.style.top = hitbox_area[1] + 'px';
+              scn2_hitbox.style.display = "block";
+            }
+            else if (!hitbox_make) {
+              let X = [Math.min(hitbox_area[0],hitbox_area[2]),Math.max(hitbox_area[0],hitbox_area[2])];
+              let Y = [Math.min(hitbox_area[1],hitbox_area[3]),Math.max(hitbox_area[1],hitbox_area[3])];
+
+              if (event.clientX-rect.left >= X[0] && event.clientX-rect.left <= X[1]) {
+                if (event.clientY-rect.top >= Y[0] && event.clientY-rect.top <= Y[1]) {
+                  scn2_sans.src="sans_def.gif";
+                  scn2_frame.style.filter = "url(#water-ripple)";
+                  event_next(1);
+                }
+              }
+            }
+          }
+        });
+
+        document.addEventListener('mouseup', function(event) {
+          if (hitbox_make) {
+            let rect = scn2_hitbox.parentElement.getBoundingClientRect();
+            
+            hitbox_area[2] =  (event.clientX-rect.left);
+            hitbox_area[3] =  (event.clientY-rect.top);
+
+            hitbox_make = false;
+            cursor_change("knife");
+          }
+          
+        });
+      });
+      
+      document.addEventListener('touchmove', function(event) {
+        csr0.style.left = event.touches[0].clientX + 'px';
+        csr0.style.top = event.touches[0].clientY + 'px';
+      });
+      
+      window.addEventListener("keyup",(key)=>{
+        switch(key.code) {
+          case "ArrowRight":
+            document.querySelectorAll(".clk_evt").forEach((el)=>{
+              el.classList.replace("evt_show","evt_hide");
+            });
+            event_next(1);
+            break;
+          case "ArrowLeft":
+            page_move(-1);
+            break;
+          case "Escape":
+            window.close();
+            break;
+          case "Enter":
+            if (term.value) {
+              if (term_log) {
+                term.value = '';
+                term_log = false;
+              }
+              else {
+                term_active();
+              }
+            }
+            break;
+          case "Backspace":
+            term_log = false;
+            break;
+        }
+      });
+
+      term_space.addEventListener("mouseenter",()=>{
+        cursor_change("1");
+      });
+      term_space.addEventListener("mouseleave",()=>{
+        cursor_change("0");
+      });
+
+      term.addEventListener("click",()=>{
+        if (term_log) {
+          term.value = "";
+          term_log = false;
+        }
+      });
+
+      term_btn.addEventListener("click",()=>{
+        if (term.value) {
+          term_active();
+        }
+      });
+      
+      scn0_term_btn.addEventListener("click",()=>{
+        if (!touch_use){
+          event_next(1);
+        }
+        term_space.style.display = "flex";
+      });
+      scn0_term_btn.addEventListener("mouseenter",()=>{
+        cursor_change("1");
+      });
+      scn0_term_btn.addEventListener("mouseleave",()=>{
+        cursor_change("0");
+      });
+
+      scn1_wonder.addEventListener("click",()=>{
+        if (!touch_use){
+          event_next(1);
+        };
+      });
+      scn1_wonder.addEventListener("mouseenter",()=>{
+        scn1_wonder.innerHTML = "!";
+        cursor_change("1");
+      });
+      scn1_wonder.addEventListener("mouseleave",()=>{
+        if (event_count==0) {
+          scn1_wonder.innerHTML = "?";
+        }
+        cursor_change("0");
+      });
+
+      scn2_sans.addEventListener("click",()=>{
+        if (!(event_count>=2)) {
+          scn2_miss.classList.replace("evt_hide","evt_show");
+        }
+        if (!touch_use && (event_count==0)){
+          event_next(1);
+        }
+      });
+      scn2_sans.addEventListener("mouseenter",()=>{
+        cursor_change("knife");
+      });
+      scn2_sans.addEventListener("mouseleave",()=>{
+        cursor_change("0");
+      });
+
+      scn2_miss.addEventListener("animationend",()=>{
+        scn2_hitmake.style.display = "block";
+        scn2_miss.classList.replace("evt_show","evt_hide");
+      });
+
+      scn2_hitmake.addEventListener("click",()=>{
+        if (!touch_use){
+          scn2_hitbox.style.display = "none";
+          hitbox_make = true;
+        }
+      });
+      scn2_hitmake.addEventListener("mouseenter",()=>{
+        cursor_change("makehitbox");
+      });
+      scn2_hitmake.addEventListener("mouseleave",()=>{
+        cursor_change("0");
+      });
+
+      scn2_hitbox.addEventListener("mouseenter",()=>{
+        cursor_change("knife");
+      });
+      scn2_hitbox.addEventListener("mouseleave",()=>{
+        cursor_change("0");
+      });
+
+      scn6.addEventListener("animationend",()=>{
+        scn6_thank.style.display = "flex";
+      });
+
+      //FUNCTION
+      function setup() {
+        document.body.style.filter = "invert(0)";
+        page_event_maxcount = [0,3,2,7,0,0,0];
+        hitbox_area=[0,0,0,0];
+        page_update(5);
+      }
+      
+      function event_next(dir) {
+        event_count += dir;
+        if (event_count >= 0 && event_count <= page_event_maxcount[scene]) {
+          let evt = scns[scene].querySelector(`.event${event_count}`);
+          let pepe = scns[scene].querySelector(".pepe");
+
+          if (evt) {
+            if (evt.classList.contains("pepe")) {
+              if (pepe_use) {
+                evt.style.display = "block";
+              }
+              else {
+                event_next(1);
+              }
+            }
+            else {
+              evt.classList.replace("evt_hide","evt_show");
+              if(pepe) {
+                pepe.style.display = "none";
+              }
+            }
+          }
+        }
+        else {
+            page_move(dir);
+        }
+      }
+
+      function page_move(dir) {
+        if (scene+dir >= 0 && scene+dir <= scn_max) {
+          page_update(scene + dir);
+        }
+      }
+
+      function page_update(scn) {
+        event_count = 0;
+        scns[scene].style.display = "none";
+        scns[scene].querySelectorAll(".evt_show").forEach((evt)=>{
+          evt.classList.replace("evt_show","evt_hide");
+        });
+        scn1_wonder.innerHTML = "?";
+        scn2_hitmake.style.display = "none";
+        scn2_hitbox.style.left = 0;
+        scn2_hitbox.style.top = 0;
+        scn2_hitbox.style.width = 0;
+        scn2_hitbox.style.height = 0;
+        scn2_frame.style.filter = "";
+        scn2_sans.src="sans.gif";
+        scn6_thank.style.display = "none";
+        hitbox_area=[0,0,0,0];
+        scene = scn;
+        scns[scene].style.display = "flex";
+        if (scns[scene].querySelector(".event0")) {
+          scns[scene].querySelector(".event0").classList.replace("evt_hide","evt_show");
+        }
+      }
+
+      function cursor_change(shape) {
+        if (!touch_use) {
+          if (hitbox_make) {
+            csr1.className = `cursor_shape_makehitbox`;
+          }
+          else {
+            csr1.className = `cursor_shape_${shape}`;
+          }
+        }
+        else {
+          csr1.className = "cursor_shape_1";
+        }
+      }
+
+      function term_active() {
+        let command = term.value.split(" ");
+        
+        if (command[0]=="set") {
+          if (command.length>=2) {
+            switch(command[1]) {
+              case "pepe":
+                if (!command[2] || command[2]=="on") {
+                  pepe_use = true;
+                }
+                else if (command[2]=="off") {
+                  pepe_use = false;
+                }
+                break;
+                
+              case "page":
+                let val = parseInt(command[2])
+                if (isNaN(val)) {
+                  if (command[2]) {
+                    term.value = `${command[2]} is not int.`;
+                  }
+                  else {
+                    term.value = "'page -' need 1 index";
+                  }
+                  term_log = true;
+                }
+                else {
+                  if (val>=0 && val<=scn_max) {
+                    page_update(val);
+                    term.value = "";
+                  }
+                  else {
+                    term.value = `${command[2]} is out of len.`;
+                    term_log = true;
+                  }
+                }
+                break;
+                
+              case "mode":
+                if (command[2]) {
+                  switch (command[2]) {
+                  case "invert":
+                    let filter = document.body.style.filter;
+                    if (filter == 'invert(0)') {
+                      document.body.style.filter = "invert(100%)";
+                      document.querySelectorAll(".no_inv").forEach((el)=>{
+                        el.style.filter = "invert(100%)";
+                      });
+                    }
+                    else {
+                      document.body.style.filter = "invert(0)";
+                      document.querySelectorAll(".no_inv").forEach((el)=>{
+                        el.style.filter = "invert(0)";
+                      });
+                    }
+                    term.value = "";
+                    break;
+                
+                  case "dash":
+                    break;
+
+                  case "touch":
+                    term.value = "";
+                    switch(command[3]) {
+                      case "on":
+                        touch_use = true;
+                        cursor_change("1");
+                        break;
+                      case "off":
+                        touch_use = false;
+                        break;
+                      default:
+                        if (command[3]) {
+                        term.value = `${command[3]} is not command.`;
+                        }
+                        else {
+                          term.value = `'touch -' need 1 index.`;
+                        }
+                        term_log = true;
+                        break;
+                    }
+                    break
+
+                  default:
+                    term.value = `${command[2]} is not command.`;
+                    term_log = true;
+                }
+                }
+                else {
+                  term.value = `'mode -' need 1+ index. try again`;
+                  term_log = true;
+                }
+                break;
+
+              default:
+                term.value = `${command[1]} is not command.`;
+                term_log = true;
+            }
+          }
+          else {
+            term.value = `'set -' need 3+ index. try again`;
+            term_log = true;
+          }
+        }
+        else if (command[0]=="show") {
+          switch(command[1]) {
+            case "page":
+              term.value = scene;
+              term_log = true;
+              break;
+
+            case "state":
+              switch(command[2]) {
+                case "pepe":
+                  term.value = pepe_use;
+                  term_log = true;
+                  break;
+                  
+                case "event":
+                  term.value = event_count;
+                  term_log = true;
+                  break;
+
+                case "event_max":
+                  term.value = page_event_maxcount;
+                  term_log = true;
+                  break;
+
+                default:
+                  term.value = `${command[2]} is not command.`;
+                  term_log = true;
+              }
+              break;
+            default:
+              if (command[1]) {
+                term.value = `${command[1]} is not command.`;
+              }
+              else {
+                term.value = `'show -' need 2+ index.`;
+              }
+              term_log = true;
+          }
+        }
+        else {
+          term.value = `'${command[0]}' is not command. try 'set -'`;
+          term_log = true;
+        }
+      }
+
+      //=========== SCENE4 ===========
+      var s4 = { W:0, H:0, drag:null, on:false };
+      const s4_svg  = document.getElementById('s4svg');
+      const s4_calc = document.getElementById('s4calc');
+      const s4_g = {};
+      ['L','Aarea','Barea','ABL','vecs'].forEach(id => { s4_g[id] = document.getElementById(id); });
+
+      // 저장값(obj) → 꼭짓점 좌표벡터 pts, 모서리 방향벡터(단위) dir 계산
+      function calc(o) {
+        const r = o.ang*Math.PI/180, c = Math.cos(r), s = Math.sin(r), h = S/2;
+        const dir = [[c,s], [-s,c]];                                  // e0, e1
+        const pts = [[1,1],[-1,1],[-1,-1],[1,-1]].map(([i,j]) => [    // 반시계 4점
+          o.pos[0] + i*h*c - j*h*s,
+          o.pos[1] + i*h*s + j*h*c ]);
+        return { pos:o.pos, pts, dir };
+      }
+
+      // ---- 그리기 도구 (공통좌표 → svg 좌표) ----
+      const s4_X = x => s4.W/2 + x;
+      const s4_Y = y => s4.H/2 - y;
+      const f1 = v => (Math.abs(v)<.05 ? 0 : v).toFixed(1);
+      const f2 = v => (Math.abs(v)<.005 ? 0 : v).toFixed(2);
+      const ri = v => Math.round(v);
+      const ln = (a,b,c,w,d) => `<line x1="${s4_X(a[0]).toFixed(1)}" y1="${s4_Y(a[1]).toFixed(1)}" x2="${s4_X(b[0]).toFixed(1)}" y2="${s4_Y(b[1]).toFixed(1)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+      const ar = (a,b,c,w,d,hs=10) => {
+        const x1=s4_X(a[0]), y1=s4_Y(a[1]), x2=s4_X(b[0]), y2=s4_Y(b[1]), t=Math.atan2(y2-y1,x2-x1);
+        return ln(a,b,c,w,d)
+          + `<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(x2-hs*Math.cos(t-.4)).toFixed(1)},${(y2-hs*Math.sin(t-.4)).toFixed(1)} ${(x2-hs*Math.cos(t+.4)).toFixed(1)},${(y2-hs*Math.sin(t+.4)).toFixed(1)}" fill="${c}"/>`;
+      };
+      const tx = (p,s,c='#fff',sz=12,dx=0,dy=0,an='start') =>
+        `<text x="${(s4_X(p[0])+dx).toFixed(1)}" y="${(s4_Y(p[1])+dy).toFixed(1)}" fill="${c}" font-size="${sz}" text-anchor="${an}" font-family="monospace" font-weight="bold">${s}</text>`;
+
+      function s4_size() {
+        s4.W = s4_svg.clientWidth;
+        s4.H = s4_svg.clientHeight;
+        s4_svg.setAttribute('viewBox', `0 0 ${s4.W} ${s4.H}`);
+      }
+
+      function s4_render() {
+        const cs = { A:calc(obj.A), B:calc(obj.B) };
+        const e = cs[ref.name].dir[ref.k];     // 기준 모서리벡터
+        const n = [-e[1], e[0]];               // L̂ : e 에 수직인 단위 법선
+        const O = [0,0];
+        const at = (t,os=0) => [n[0]*t+e[0]*os, n[1]*t+e[1]*os];   // L 위의 점 (t: L 방향 좌표, os: L 에 수직으로 비킨 정도)
+        const col = { A:'#f66', B:'#6af' }, YL = '#fc0', GR = '#6f6';
+
+        // --- 객체(DOM) ---
+        ['A','B'].forEach(nm => {
+          const el = document.getElementById(nm), o = obj[nm];
+          el.style.width = el.style.height = S + 'px';
+          el.style.boxSizing = 'border-box';
+          el.style.left = `calc(50% + ${o.pos[0]}px)`;
+          el.style.top = `calc(50% - ${o.pos[1]}px)`;                    // y 부호 반전
+          el.style.transform = `translate(-50%,-50%) rotate(${-o.ang}deg)`; // CSS 는 시계방향이 +
+          el.style.borderColor = nm==ref.name ? YL : '#fff';
+        });
+
+        // --- 스칼라 t = (x*Lx) + (y*Ly) ---
+        const info = {};
+        ['A','B'].forEach(nm => {
+          const t = cs[nm].pts.map(p => p[0]*n[0] + p[1]*n[1]);
+          info[nm] = { t, min:Math.min(...t), max:Math.max(...t) };
+        });
+
+        // --- L : 투영축 + 방향벡터 L̂ ---
+        s4_g.L.innerHTML = ln([-n[0]*3000,-n[1]*3000],[n[0]*3000,n[1]*3000],YL,1,'8 6')
+          + ar(O,[n[0]*100,n[1]*100],YL,4)
+          + tx([n[0]*100,n[1]*100],`L̂=(${f2(n[0])}, ${f2(n[1])})`,YL,14,8,-8);
+
+        // --- 꼭짓점 좌표벡터 / 모서리 방향벡터 ---
+        let v = '';
+        ['A','B'].forEach(nm => {
+          const c = cs[nm], cc = col[nm];
+          c.pts.forEach((p,i) => {
+            const dx = p[0]-c.pos[0], dy = p[1]-c.pos[1], l = Math.hypot(dx,dy);
+            v += tx(p,`${nm}${i+1}(${ri(p[0])},${ri(p[1])})`,cc,11,dx/l*10,-dy/l*10+4,dx>=0?'start':'end');
+          });
+          [[3,0],[1,1]].forEach(([to,k]) => {       // 꼭짓점(-,-) 에서 e0, e1 방향으로
+            const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? YL : cc;
+            v += ar(a,b,cl,on?4:2,'',on?12:9)
+              + tx([(a[0]+b[0])/2,(a[1]+b[1])/2],`${nm}.e${k}=(${f2(d[0])},${f2(d[1])})`,cl,11,k?-8:0,k?0:16,k?'end':'middle');
+          });
+          v += tx(c.pos,nm==ref.name ? `${nm} (기준 e${ref.k})` : nm,cc,14,0,5,'middle');
+        });
+        s4_g.vecs.innerHTML = v;
+
+        // --- Aarea / Barea : 꼭짓점 → L 낙하선 + L 위 투영 구간 ---
+        ['A','B'].forEach(nm => {
+          const d = info[nm], c = cs[nm], cc = col[nm], os = nm=='A' ? 12 : -12;
+          const lo = nm=='A' ? 'a' : 'b', hi = nm=='A' ? 'A' : 'B';
+          let q = c.pts.map((p,i) => ln(p,at(d.t[i]),'rgba(255,255,255,.3)',1,'4 4')).join('');
+          q += ln(at(d.min,os),at(d.max,os),cc,7)
+            + tx(at(d.min,os*2.6),lo,cc,14,0,5,'middle')
+            + tx(at(d.max,os*2.6),hi,cc,14,0,5,'middle');
+          s4_g[nm+'area'].innerHTML = q;
+        });
+
+        // --- ABL : 두 투영선 사이의 거리 ---
+        const A = info.A, B = info.B;
+        let lo, hi, sep = true;
+        if (A.max < B.min)      { lo = A.max; hi = B.min; }
+        else if (B.max < A.min) { lo = B.max; hi = A.min; }
+        else { sep = false; lo = Math.max(A.min,B.min); hi = Math.min(A.max,B.max); }
+        const dist = sep ? hi-lo : -(hi-lo);
+        s4_g.ABL.innerHTML = ln(at(lo),at(hi),GR,sep?3:10,sep?'7 5':'')
+          + ln(at(lo,22),at(lo,-22),GR,2) + ln(at(hi,22),at(hi,-22),GR,2)
+          + tx(at((lo+hi)/2,-52),sep?`d = ${f1(dist)}`:`겹침`,GR,14,0,5,'middle');
+
+        // --- 우측 상단 계산식 ---
+        const aa=A.min, AA=A.max, bb=B.min, BB=B.max;
+        const c1 = aa<=bb && bb<=AA, c2 = aa<=BB && BB<=AA, c3 = bb<=aa && aa<=BB, c4 = bb<=AA && AA<=BB;
+        const mk = c => c ? '✔' : '✘';
+        const sp = (c,s) => `<span style="color:${c}">${s}</span>`;
+        const p = [];
+        p.push(sp(YL,`기준  ${ref.name}.e${ref.k} = (${f2(e[0])}, ${f2(e[1])})`));
+        p.push(sp(YL,`L̂ = (-e_y, e_x) = (${f2(n[0])}, ${f2(n[1])})`));
+        p.push('');
+        p.push('t = (x * Lx) + (y * Ly)');
+        ['A','B'].forEach(nm => {
+          const d = info[nm], cc = col[nm];
+          cs[nm].pts.forEach((q,i) => p.push(sp(cc,`${nm}${i+1}: ${ri(q[0])}*${f2(n[0])} + ${ri(q[1])}*${f2(n[1])} = ${f1(d.t[i])}`)));
+          p.push(sp(cc,nm=='A' ? `a=${f1(d.min)}   A=${f1(d.max)}` : `b=${f1(d.min)}   B=${f1(d.max)}`));
+          p.push('');
+        });
+        p.push(`(a&lt;=b &amp;&amp; b&lt;=A) ${mk(c1)}`);
+        p.push(`(a&lt;=B &amp;&amp; B&lt;=A) ${mk(c2)}`);
+        p.push(`(b&lt;=a &amp;&amp; a&lt;=B) ${mk(c3)}`);
+        p.push(`(b&lt;=A &amp;&amp; A&lt;=B) ${mk(c4)}`);
+        p.push(sp(GR,(c1||c2||c3||c4) ? `→ L 에서 겹침` : `→ L에서 닿지 않음 d = ${f1(dist)}`));
+        s4_calc.innerHTML = p.join('\n');
+      }
+
+      // ---- 입력 : 드래그 = 이동, 클릭(이동 4px 이하) = 기준 객체 전환 / 기준 객체 재클릭 = 기준 모서리벡터 전환 ----
+      const s4_m = ev => {                      // 화면 좌표 → 공통좌표
+        const r = scn4.getBoundingClientRect();
+        return [ev.clientX-(r.left+r.width/2), (r.top+r.height/2)-ev.clientY];
+      };
+      ['A','B'].forEach(nm => {
+        const el = document.getElementById(nm);
+        el.addEventListener('pointerdown', ev => {
+          const m = s4_m(ev), o = obj[nm];
+          s4.drag = { nm, dx:o.pos[0]-m[0], dy:o.pos[1]-m[1], sx:ev.clientX, sy:ev.clientY, moved:false };
+        });
+        el.addEventListener('click', ev => { if (touch_use) ev.stopPropagation(); });
+        el.addEventListener('mouseenter', () => cursor_change("1"));
+        el.addEventListener('mouseleave', () => cursor_change("0"));
+      });
+      window.addEventListener('pointermove', ev => {
+        const d = s4.drag;
+        if (!d) return;
+        if (Math.hypot(ev.clientX-d.sx, ev.clientY-d.sy) > 4) d.moved = true;
+        if (d.moved) {
+          const m = s4_m(ev), r = scn4.getBoundingClientRect();
+          const lx = r.width/2 - S*.71, ly = r.height/2 - S*.71;     // 화면 밖으로 못 나가게
+          obj[d.nm].pos = [Math.max(-lx,Math.min(lx,m[0]+d.dx)), Math.max(-ly,Math.min(ly,m[1]+d.dy))];
+          s4_render();
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        const d = s4.drag;
+        if (!d) return;
+        s4.drag = null;
+        if (!d.moved) {
+          if (ref.name != d.nm) ref.name = d.nm;   // 다른 객체 클릭 → 기준 객체 전환
+          else ref.k ^= 1;                         // 기준 객체 재클릭 → 기준 모서리벡터 전환
+          s4_render();
+        }
+      });
+      window.addEventListener('resize', () => { if (s4.on) { s4_size(); s4_render(); } });
+
+      // scene4 진입 시 크기 측정 + 그리기 (page_update 에 연결)
+      var _page_update_orig = page_update;
+      page_update = function(s) {
+        _page_update_orig(s);
+        s4.on = (s == 4);
+        if (s4.on) { s4_size(); s4_render(); }
+      };
+    </script>
+  </body>
+  
+</html>
+<!--    _(x/x)_            `(*^^* )'    -->
