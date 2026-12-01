@@ -465,10 +465,10 @@
     linear-gradient(transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
     linear-gradient(90deg, transparent calc(50% - 1px), #666 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));"></div>
       <div id="A" class="A obj" style="background-color:rgba(255,0,0,.5);">
-        <img src="yipee.png" alt="" class="y codingapple_mind no_inv" style="height:90%;">
+        <img src="yipee.png" alt="" class="y codingapple_mind no_inv" style="height:100%;">
       </div>
       <div id="B" class="B obj" style="background-color:rgba(0,0,255,.5);">
-        <img src="dorothy.gif" alt="" class="d codingapple_mind no_inv" style="height:90%;">
+        <img src="dorothy.gif" alt="" class="d codingapple_mind no_inv" style="height:100%;">
       </div>
       <!-- L, Aarea, Barea, ABL 은 svg 안의 g 로 그려짐 (id 유지) -->
       <svg id="s4svg" xmlns="http://www.w3.org/2000/svg">
@@ -1132,7 +1132,7 @@
             v += tx(p,`${nm}${i+1}(${ri(p[0])},${ri(p[1])})`,cc,11,dx/l*10,-dy/l*10+4,dx>=0?'start':'end');
           });
           [[3,0],[1,1]].forEach(([to,k]) => {       // 꼭짓점(-,-) 에서 e0, e1 방향으로
-            const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? YL : cc;
+            const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? "#f8aec7" : cc;
             v += ar(a,b,cl,on?6:2,on?0:5,on?12:9)
               + tx([(a[0]+b[0])/2,(a[1]+b[1])/2],`${nm}.e${k}=(${f2(d[0])},${f2(d[1])})`,cl,11,k?-8:0,k?0:16,k?'end':'middle');
           });
