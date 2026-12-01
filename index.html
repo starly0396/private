@@ -1108,7 +1108,7 @@
           el.style.left = `calc(50% + ${o.pos[0]}px)`;
           el.style.top = `calc(50% - ${o.pos[1]}px)`;                    // y 부호 반전
           el.style.transform = `translate(-50%,-50%) rotate(${-o.ang}deg)`; // CSS 는 시계방향이 +
-          el.style.borderColor = nm==ref.name ? YL : '#fff';
+          el.style.borderColor = nm==ref.name ? "#fff" : "#888";
         });
 
         // --- 스칼라 t = (x*Lx) + (y*Ly) ---
@@ -1132,8 +1132,8 @@
             v += tx(p,`${nm}${i+1}(${ri(p[0])},${ri(p[1])})`,cc,11,dx/l*10,-dy/l*10+4,dx>=0?'start':'end');
           });
           [[3,0],[1,1]].forEach(([to,k]) => {       // 꼭짓점(-,-) 에서 e0, e1 방향으로
-            const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? "#aaf" : cc;
-            v += ar(a,b,cl,on?4:2,on?0:5,on?12:9)
+            const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? YL : cc;
+            v += ar(a,b,cl,on?5:2,on?0:5,on?12:9)
               + tx([(a[0]+b[0])/2,(a[1]+b[1])/2],`${nm}.e${k}=(${f2(d[0])},${f2(d[1])})`,cl,11,k?-8:0,k?0:16,k?'end':'middle');
           });
           v += tx(c.pos,nm==ref.name ? `${nm} (기준 e${ref.k})` : nm,cc,14,0,5,'middle');
