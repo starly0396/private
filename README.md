@@ -27,7 +27,7 @@
 | **sans(dance)** | [링크](https://tenor.com/ko/view/sans-undertale-dance-transparent-sans-pain-gif-20410054) | |
 | **sans(dead)** | [링크](https://tenor.com/ko/view/underpants-sans-dead-gif-18375935) | |
 | **thonk** | [링크](https://tenor.com/ko/view/think-emoji-thonk-meme-gif-11987870) | |
-| **dorothy** | - | 미정 (`not yet`) |
+| **dorothy** | [링크](https://www.facebook.com/NIKKE.Global/posts/avatar-distributioncommanders-thank-you-for-your-continued-supportwe-have-prepar/734674422501002/) | |
 | **yipee** | [링크](https://kr.pinterest.com/pin/yippee--924434260987541133/) | |
 | **dororong** | [링크](https://tenor.com/ko/view/doro-gif-2405309978105686665) | |
 | **amongus** | [링크](https://tenor.com/ko/view/among-us-red-sus-among-us-thicc-gif-23706431) | |
