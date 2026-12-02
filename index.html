@@ -1148,9 +1148,9 @@
           [[3,0],[1,1]].forEach(([to,k]) => {       // 꼭짓점(-,-) 에서 e0, e1 방향으로
             const a = c.pts[2], b = c.pts[to], d = c.dir[k], on = (nm==ref.name && k==ref.k), cl = on ? YL : cc;
             v += ar(a,b,cl,on?6:2,on?0:5,on?12:9)
-              + tx([(a[0]+b[0])/2,(a[1]+b[1])/2],`${nm}.e${k}=(${f2(d[0])},${f2(d[1])})`,cl,11,k?-8:0,k?0:16,k?'end':'middle');
+              + tx([(a[0]+b[0])/2,(a[1]+b[1])/2],`${nm}.v${k}=(${f2(d[0])},${f2(d[1])})`,cl,11,k?-8:0,k?0:16,k?'end':'middle');
           });
-          v += tx(c.pos,nm==ref.name ? `${nm} (기준 e${ref.k})` : nm,cc,14,0,5,'middle');
+          v += tx(c.pos,nm==ref.name ? `${nm} (기준 v${ref.k})` : nm,cc,14,0,5,'middle');
         });
         s4_g.vecs.innerHTML = v;
 
@@ -1182,7 +1182,7 @@
         const mk = c => c ? '✔' : '✘';
         const sp = (c,s) => `<span style="color:${c}">${s}</span>`;
         const p = [];
-        p.push(sp(YL,`기준  ${ref.name}.e${ref.k} = (${f2(e[0])}, ${f2(e[1])})`));
+        p.push(sp(YL,`기준  ${ref.name}.v${ref.k} = (${f2(e[0])}, ${f2(e[1])})`));
         p.push(sp(YL,`L̂ = (-e_y, e_x) = (${f2(n[0])}, ${f2(n[1])})`));
         p.push('');
         p.push('t = (x * Lx) + (y * Ly)');
