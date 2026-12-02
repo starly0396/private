@@ -380,7 +380,7 @@
   </head>
 
   <body onload="setup()">
-    <img src="thonk.gif" alt="안알랴줌" class="no_inv" id="thonk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
+    <img src="thonk.gif" alt="안알랴줌" id="thonk" style="position:fixed;transform:translate(-50%,-50%);top:80%;left:85%;height:20%;animation: spin .5s linear infinite;z-index:15;display:none">
     
     <div class="cursor">
       <div id="csr_shp"class="cursor_shape_0"></div>
@@ -825,7 +825,7 @@
         document.body.style.filter = "invert(0)";
         page_event_maxcount = [0,3,2,14,0,0,0];
         hitbox_area=[0,0,0,0];
-        page_update(0);
+        page_update(6);
       }
       
       function event_next(dir) {
@@ -904,7 +904,12 @@
       function term_active() {
         let command = term.value.split(" ");
         
-        if (command[0]=="set") {
+        if (command[0]=="thk") {
+          term.value = "";
+          page_update(6);
+          scn6_thank.style.display = "flex";
+        }
+        else if (command[0]=="set") {
           if (command.length>=2) {
             switch(command[1]) {
               case "think":
@@ -924,7 +929,6 @@
                 else if (command[2]=="off") {
                   pepe_use = false;
                 }
-                term.value = "";
                 break;
                 
               case "page":
