@@ -614,7 +614,6 @@
       document.querySelectorAll(".clk_evt").forEach((el)=>{
         el.addEventListener('click',()=>{
           if (!touch_use) {
-            // el.classList.replace("evt_show","evt_hide");
             event_next(1);
           }
         });
@@ -628,6 +627,14 @@
         el.addEventListener('mouseleave',()=>{
           if (!touch_use) {
             cursor_change("0");
+          }
+        });
+      });
+
+      document.querySelectorAll(".clk_evt").forEach((el)=>{
+        el.addEventListener('click',()=>{
+          if (!touch_use) {
+            el.classList.replace("evt_show","evt_hide");
           }
         });
       });
