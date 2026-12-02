@@ -21,7 +21,7 @@
 
 | 항목 | 출처 링크 | 비고 |
 | :--- | :--- | :--- |
-| **aria** | - | 미정 (`not yet`) |
+| **aria** | [링크](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1q2gyvn/zzz_26_beta_aria_robot_render_via_dim_and_chi/?tl=ko) | |
 | **pepe** | [링크](https://i.namu.wiki/i/V5CbF65SEA-7GBTzpyKpGGtuQtSsIn4Eyh6t77_uYI0ynrYOZdTyI3TTNrzmJz8EAYrSQj7Qatv7oBlUctPIbntYm8hKB7nqD_qcyXvhhmcBuEiNrrjDx_BGTf_hFlXLrlvdb2R57L7Q0mstoOoxEw.webp) | |
 | **kirby** | [링크](https://tenor.com/ko/view/kirby-falling-fall-falling-off-cliff-kirby-falls-into-the-abyss-gif-21973564) | |
 | **sans(dance)** | [링크](https://tenor.com/ko/view/sans-undertale-dance-transparent-sans-pain-gif-20410054) | |
