@@ -405,9 +405,9 @@
     <div id="scene1" class="scene" style="flex-direction:column;align-items:center;justify-content:center">
       <div style="display:flex;align-items:center;font-size:128px;font-weight:bold;color:white">물리엔진<div id="?" style="width:64px;">?</div></div><br>
       <div style="font-size:16px;font-weight:bold;color:rgba(255,255,255,.5);">물리학자가 웃을 때 내는 소리는 피식(physics)</div>
-      <img src="aria.png" alt="깡깡이" class="event1 evt_hide no_inv clk_evt" style="height:50%;">
+      <img src="aria.png" alt="깡깡이" class="event1 evt_hide no_inv" style="height:50%;">
       <img src="pepe.png" alt="쨍그랑" class="event2 pepe no_inv" style="width:372px;height:226px;">
-      <img src="kirby.gif" alt="커비" class="event3 evt_hide no_inv clk_evt" style="height:50%;">
+      <img src="kirby.gif" alt="커비" class="event3 evt_hide no_inv" style="height:50%;">
     </div>
     
     <div id="scene2" class="scene">
@@ -614,7 +614,7 @@
       document.querySelectorAll(".clk_evt").forEach((el)=>{
         el.addEventListener('click',()=>{
           if (!touch_use) {
-            el.classList.replace("evt_show","evt_hide");
+            // el.classList.replace("evt_show","evt_hide");
             event_next(1);
           }
         });
