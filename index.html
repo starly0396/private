@@ -708,7 +708,12 @@
             page_move(-1);
             break;
           case "Escape":
-            window.close();
+            if (document.fullscreenElement) {
+              document.body.exitFullscreen();
+            }
+            else {
+              document.body.requestFullscreen();
+            }
             break;
           case "Enter":
             if (term.value) {
