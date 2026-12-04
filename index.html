@@ -630,14 +630,6 @@
           }
         });
       });
-
-      document.querySelectorAll(".hide").forEach((el)=>{
-        el.addEventListener('click',()=>{
-          if (!touch_use) {
-            el.classList.replace("evt_show","evt_hide");
-          }
-        });
-      });
       
       document.addEventListener('DOMContentLoaded', function() {
         document.addEventListener('mousemove', function(event) {
@@ -707,7 +699,7 @@
       window.addEventListener("keyup",(key)=>{
         switch(key.code) {
           case "ArrowRight":
-            document.querySelectorAll(".clk_evt").forEach((el)=>{
+            document.querySelectorAll(".hide").forEach((el)=>{
               el.classList.replace("evt_show","evt_hide");
             });
             event_next(1);
