@@ -461,13 +461,13 @@
         <img src="vec_nopoop1.png" alt="밤만쥬" class="no_inv" style="position:absolute;display:fixed;transform:translate(-50%,-50%);left:50%;top:50%;height:100%;">
       </div>
       <img src="vec_nopoop2.png" alt="단위벡터" class="event9 evt_hide clk_evt hide" style="height:100%;animation:none;">
-      <img src="vec.png" alt="방구뿡" class="event10 evt_hide clk_evt hide" style="height:100%">
+      <img src="vec.png" alt="방구뿡" class="event10 evt_hide clk_evt hide detail" style="height:100%">
       <!-- 내적 -->
       <div class="event11 evt_hide clk_evt hide" style="font-size:3em">내적</div>
-      <img src="dp.png" alt="방구뽕" class="event12 evt_hide clk_evt hide" style="height:100%">
+      <img src="dp.png" alt="방구뽕" class="event12 evt_hide clk_evt hide detail" style="height:100%">
       <!-- SAT -->
       <div class="event13 evt_hide clk_evt hide" style="font-size:3em">SAT</div>
-      <img src="sat.png" alt="방구뽕" class="event14 evt_hide clk_evt hide" style="height:100%">
+      <img src="sat.png" alt="방구뽕" class="event14 evt_hide clk_evt hide detail" style="height:100%">
     </div>
     
     <div id="scene4" class="scene">
@@ -560,7 +560,7 @@
       var event_count = 0; //page>event
       var page_event_maxcount = []; //0,1,2,3..
       var term_log = false;
-      var pepe_use = true;
+      var detail = false;
       var touch_use = false;
       var hitbox_make = false;
       var hitbox_area = [0,0,0,0];
@@ -700,21 +700,13 @@
       window.addEventListener("keyup",(key)=>{
         switch(key.code) {
           case "ArrowRight":
-            document.querySelectorAll(".hide").forEach((el)=>{
-              el.classList.replace("evt_show","evt_hide");
-            });
             event_next(1);
             break;
           case "ArrowLeft":
             page_move(-1);
             break;
-          case "Space":
-            if (document.fullscreenElement) {
-              document.body.exitFullscreen();
-            }
-            else {
-              document.body.requestFullscreen();
-            }
+          case "Escape":
+            document.body.requestFullscreen();
             break;
           case "Enter":
             if (term.value) {
@@ -834,6 +826,9 @@
       }
       
       function event_next(dir) {
+        document.querySelectorAll(".hide").forEach((el)=>{
+          el.classList.replace("evt_show","evt_hide");
+        });
         event_count += dir;
         if (event_count >= 0 && event_count <= page_event_maxcount[scene]) {
           let evt = scns[scene].querySelectorAll(`.event${event_count}`);
@@ -841,9 +836,9 @@
 
           if (evt) {
             evt.forEach((el)=>{
-              if (el.classList.contains("pepe")) {
-                if (pepe_use) {
-                  el.style.display = "block";
+              if (el.classList.contains("detail")) {
+                if (detail) {
+                  el.classList.replace("evt_hide","evt_show");
                 }
                 else {
                   event_next(1);
@@ -927,13 +922,14 @@
                 term.value = "";
                 break;
                 
-              case "pepe":
+              case "detail":
                 if (!command[2] || command[2]=="on") {
-                  pepe_use = true;
+                  detail = true;
                 }
                 else if (command[2]=="off") {
-                  pepe_use = false;
+                  detail = false;
                 }
+                term.value = "";
                 break;
                 
               case "page":
@@ -1035,7 +1031,7 @@
             case "state":
               switch(command[2]) {
                 case "pepe":
-                  term.value = pepe_use;
+                  term.value = detail;
                   term_log = true;
                   break;
                   
